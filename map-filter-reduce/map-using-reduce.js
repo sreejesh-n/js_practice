@@ -24,4 +24,16 @@ const double = map([1, 2, 3, 4], function (x) {
   return x * 2;
 });
 
-console.log(double);
+const upperCase = map(
+  ["hay", "hello", "nice"],
+  function (string) {
+    return string.toUpperCase();
+  },
+  [],
+);
+
+const square = map([], function (x) {
+  return x * x;
+});
+
+console.log({ double, upperCase, squre: square });
