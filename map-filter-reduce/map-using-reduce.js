@@ -12,9 +12,7 @@ const map = function (array, mapper) {
   return reduce(
     array,
     function (accumulator, element) {
-      accumulator.push(mapper(element));
-
-      return accumulator;
+      return [...accumulator, mapper(element)];
     },
     [],
   );
