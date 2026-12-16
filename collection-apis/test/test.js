@@ -58,3 +58,22 @@ describe("Drop", () => {
     assert.deepStrictEqual(apis.drop([10, 20, 30, 40], 2), [30, 40]);
   });
 });
+
+describe("Take", () => {
+  it("take([10, 20, 30, 40], 2) -> [10, 20]", () => {
+    assert.deepStrictEqual(apis.take([10, 20, 30, 40], 2), [10, 20]);
+  });
+});
+
+describe("Pick", () => {
+  it(`pick({ name: "Asha", score: 0, team: "Blue" }, ["name", "score", "city"]) -> { name: "Asha", score: 0 }`, () => {
+    assert.deepStrictEqual(
+      apis.pick({ name: "Asha", score: 0, team: "Blue" }, [
+        "name",
+        "score",
+        "city",
+      ]),
+      { name: "Asha", score: 0 },
+    );
+  });
+});

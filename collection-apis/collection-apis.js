@@ -40,16 +40,34 @@ const difference = (items, excludedItems) =>
 const isUniqueCommonValue = (value, commonValues, secondItems) =>
   !commonValues.includes(value) && secondItems.includes(value);
 
-const intersection = (firstItems, secondItems) => {
-  return firstItems.reduce(
+const intersection = (firstItems, secondItems) =>
+  firstItems.reduce(
     (commonValues, value) =>
       isUniqueCommonValue(value, commonValues, secondItems)
         ? [...commonValues, value]
         : [...commonValues],
     [],
   );
-};
 
 const drop = (items, count) => items.slice(count);
 
-module.exports = { partitionBy, orderBy, difference, intersection, drop };
+const take = (items, count) => items.slice(0, count);
+
+const pick = (object, keys) =>
+  keys.reduce(
+    (selectedKeys, key) =>
+      object[key] === undefined
+        ? { ...selectedKeys }
+        : { ...selectedKeys, [key]: object[key] },
+    {},
+  );
+
+module.exports = {
+  partitionBy,
+  orderBy,
+  difference,
+  intersection,
+  drop,
+  take,
+  pick,
+};
