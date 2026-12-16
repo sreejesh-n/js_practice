@@ -6,7 +6,7 @@ const belongInGroup = (item, group, selectKey) => {
   return selectKey(group.at(-1)) === selectKey(item);
 };
 
-const partitionBy = function (items, selectKey = (n) => n) {
+const partitionBy = (items, selectKey = (n) => n) => {
   const result = [[]];
 
   for (const item of items) {
@@ -20,8 +20,8 @@ const partitionBy = function (items, selectKey = (n) => n) {
   return result;
 };
 
-const orderBy = function (items, selectValue, direction) {
-  return items.toSorted((left, right) => {
+const orderBy = (items, selectValue, direction) =>
+  items.toSorted((left, right) => {
     const leftSelector = selectValue(left);
     const rightSelector = selectValue(right);
 
@@ -29,26 +29,25 @@ const orderBy = function (items, selectValue, direction) {
       ? leftSelector - rightSelector
       : rightSelector - leftSelector;
   });
-};
 
-const isValueInExcludedItems = (value, excludedItems) => {
-  for (const item of excludedItems) {
-    if (value === item) {
-      return true;
-    }
-  }
-
-  return false;
-};
-
-const difference = function (items, excludedItems) {
-  return items.reduce(
+const difference = (items, excludedItems) =>
+  items.reduce(
     (remaining, value) =>
-      !isValueInExcludedItems(value, excludedItems)
-        ? [...remaining, value]
-        : [...remaining],
+      !excludedItems.includes(value) ? [...remaining, value] : [...remaining],
+    [],
+  );
+
+const isUniqueCommonValue = (value, commonValues, secondItems) =>
+  !commonValues.includes(value) && secondItems.includes(value);
+
+const intersection = (firstItems, secondItems) => {
+  return firstItems.reduce(
+    (commonValues, value) =>
+      isUniqueCommonValue(value, commonValues, secondItems)
+        ? [...commonValues, value]
+        : [...commonValues],
     [],
   );
 };
 
-module.exports = { partitionBy, orderBy, difference };
+module.exports = { partitionBy, orderBy, difference, intersection };
