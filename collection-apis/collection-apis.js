@@ -50,4 +50,6 @@ const intersection = (firstItems, secondItems) => {
   );
 };
 
-module.exports = { partitionBy, orderBy, difference, intersection };
+const drop = (items, count) => items.slice(count);
+
+module.exports = { partitionBy, orderBy, difference, intersection, drop };
