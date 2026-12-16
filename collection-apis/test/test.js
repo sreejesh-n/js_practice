@@ -33,5 +33,16 @@ describe("Partition by", () => {
 });
 
 describe("Order by", () => {
-  it(`["ant", "elephant", "cat"] => ["elephant", "ant", "cat"]`, () => {});
+  it(`["ant", "elephant", "cat"] => ["elephant", "ant", "cat"]`, () => {
+    assert.deepStrictEqual(
+      apis.orderBy(["ant", "elephant", "cat"], (word) => word.length, "desc"),
+      ["elephant", "ant", "cat"],
+    );
+  });
+});
+
+describe("Difference", () => {
+  it("[3, 1, 2, 1], [2, 3] => [1, 1]", () => {
+    assert.deepStrictEqual(apis.difference([3, 1, 2, 1], [2, 3]), [1, 1]);
+  });
 });

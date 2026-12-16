@@ -10,13 +10,11 @@ const partitionBy = function (items, selectKey = (n) => n) {
   const result = [[]];
 
   for (const item of items) {
-    const lastGroup = result.at(-1);
-
-    if (!belongInGroup(item, lastGroup, selectKey)) {
-      result.push([item]);
-    } else {
-      lastGroup.push(item);
+    if (!belongInGroup(item, result.at(-1), selectKey)) {
+      result.push([]);
     }
+
+    result.at(-1).push(item);
   }
 
   return result;
@@ -33,4 +31,24 @@ const orderBy = function (items, selectValue, direction) {
   });
 };
 
-module.exports = { partitionBy, orderBy };
+const isValueInExcludedItems = (value, excludedItems) => {
+  for (const item of excludedItems) {
+    if (value === item) {
+      return true;
+    }
+  }
+
+  return false;
+};
+
+const difference = function (items, excludedItems) {
+  return items.reduce(
+    (remaining, value) =>
+      !isValueInExcludedItems(value, excludedItems)
+        ? [...remaining, value]
+        : [...remaining],
+    [],
+  );
+};
+
+module.exports = { partitionBy, orderBy, difference };
