@@ -1,33 +1,37 @@
 const assert = require("assert");
 const { describe, it } = require("node:test");
-const { partitionBy } = require("../collection-apis");
+const apis = require("../collection-apis");
 
-describe("Partition By", () => {
+describe("Partition by", () => {
   it("[1, 3, 2, 4, 5] => [[1, 3], [2, 4], [5]]", () => {
     assert.deepStrictEqual(
-      partitionBy([1, 3, 2, 4, 5], (n) => n % 2),
+      apis.partitionBy([1, 3, 2, 4, 5], (n) => n % 2),
       [[1, 3], [2, 4], [5]],
     );
   });
 
   it("[1, 3, 5, 7] => [[1, 3, 5, 7]],", () => {
     assert.deepStrictEqual(
-      partitionBy([1, 3, 5, 7], (n) => n % 2),
+      apis.partitionBy([1, 3, 5, 7], (n) => n % 2),
       [[1, 3, 5, 7]],
     );
   });
 
   it("[2, 4, 6, 8] => [[2, 4, 6, 8]],", () => {
     assert.deepStrictEqual(
-      partitionBy([2, 4, 6, 8], (n) => n % 2),
+      apis.partitionBy([2, 4, 6, 8], (n) => n % 2),
       [[2, 4, 6, 8]],
     );
   });
 
   it("[1, 2, 4, 6] => [[1], [2, 4, 6]],", () => {
     assert.deepStrictEqual(
-      partitionBy([1, 2, 4, 6], (n) => n % 2),
+      apis.partitionBy([1, 2, 4, 6], (n) => n % 2),
       [[1], [2, 4, 6]],
     );
   });
+});
+
+describe("Order by", () => {
+  it(`["ant", "elephant", "cat"] => ["elephant", "ant", "cat"]`, () => {});
 });

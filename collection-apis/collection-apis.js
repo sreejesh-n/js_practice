@@ -22,4 +22,15 @@ const partitionBy = function (items, selectKey = (n) => n) {
   return result;
 };
 
-module.exports = { partitionBy };
+const orderBy = function (items, selectValue, direction) {
+  return items.toSorted((left, right) => {
+    const leftSelector = selectValue(left);
+    const rightSelector = selectValue(right);
+
+    return direction === "asc"
+      ? leftSelector - rightSelector
+      : rightSelector - leftSelector;
+  });
+};
+
+module.exports = { partitionBy, orderBy };
