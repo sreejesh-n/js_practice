@@ -101,3 +101,29 @@ describe("Chunk", () => {
     assert.deepStrictEqual(apis.chunk([1, 2, 3, 4, 5], 4), [[1, 2, 3, 4], [5]]);
   });
 });
+
+describe("Compact", () => {
+  it(`compact([0, "0", false, 2, "", null, "hi", []]) -> ["0", 2, "hi", []]`, () => {
+    assert.deepStrictEqual(
+      apis.compact([0, "0", false, 2, "", null, "hi", []]),
+      ["0", 2, "hi", []],
+    );
+  });
+
+  it(`compact([[], {}, true, 1, "hello"]) -> [[], {}, true, 1, "hello"]`, () => {
+    assert.deepStrictEqual(apis.compact([[], {}, true, 1, "hello"]), [
+      [],
+      {},
+      true,
+      1,
+      "hello",
+    ]);
+  });
+
+  it(`compact([false, 0, "", NaN, undefined, null]) -> [false, 0, "", NaN, undefined, null]`, () => {
+    assert.deepStrictEqual(
+      apis.compact([false, 0, "", NaN, undefined, null]),
+      [],
+    );
+  });
+});

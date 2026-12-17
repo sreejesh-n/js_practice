@@ -76,6 +76,12 @@ const chunk = (items, size) => {
   return result;
 };
 
+const compact = (items) =>
+  items.reduce(
+    (result, value) => (value ? [...result, value] : [...result]),
+    [],
+  );
+
 module.exports = {
   partitionBy,
   orderBy,
@@ -85,4 +91,5 @@ module.exports = {
   take,
   pick,
   chunk,
+  compact,
 };
