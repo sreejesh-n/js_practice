@@ -62,6 +62,20 @@ const pick = (object, keys) =>
     {},
   );
 
+const chunk = (items, size) => {
+  const result = [[]];
+
+  for (const item of items) {
+    if (!(result.at(-1).length < size)) {
+      result.push([]);
+    }
+
+    result.at(-1).push(item);
+  }
+
+  return result;
+};
+
 module.exports = {
   partitionBy,
   orderBy,
@@ -70,4 +84,5 @@ module.exports = {
   drop,
   take,
   pick,
+  chunk,
 };
