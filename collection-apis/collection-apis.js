@@ -31,11 +31,7 @@ const orderBy = (items, selectValue, direction) =>
   });
 
 const difference = (items, excludedItems) =>
-  items.reduce(
-    (remaining, value) =>
-      !excludedItems.includes(value) ? [...remaining, value] : [...remaining],
-    [],
-  );
+  items.filter((item) => !excludedItems.includes(item));
 
 const isUniqueCommonValue = (value, commonValues, secondItems) =>
   !commonValues.includes(value) && secondItems.includes(value);
@@ -76,11 +72,7 @@ const chunk = (items, size) => {
   return result;
 };
 
-const compact = (items) =>
-  items.reduce(
-    (result, value) => (value ? [...result, value] : [...result]),
-    [],
-  );
+const compact = (items) => items.filter((item) => item);
 
 module.exports = {
   partitionBy,
